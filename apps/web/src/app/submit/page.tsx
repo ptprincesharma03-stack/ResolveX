@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -163,7 +163,10 @@ export default function SubmitPage() {
         );
       }
       if (audioBlob) {
-        audioUploadUrl = await uploadEvidence(audioBlob, "audio", "webm");
+        const audioFile = new File([audioBlob], "voice-note.webm", {
+          type: audioBlob.type || "audio/webm",
+        });
+        audioUploadUrl = await uploadEvidence(audioFile, "audio", "webm");
       }
       const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000")
         .replace(/\/+$/, "")
