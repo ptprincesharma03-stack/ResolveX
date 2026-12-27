@@ -1,0 +1,1540 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResolveX — Command Center &amp; Semantic Clusters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="282d03171bce4c1e===
+    :root {
+      --bg-obsidian: #050507;
+      --surface-glass: rgba(23, 23, 27, 0.84);
+      --surface-inset: rgba(12, 12, 15, 0.82);
+      --border-hairline: #27272A;
+      --border-hover: rgba(185, 171, 255, 0.35);
+      --text-primary: #f4f4f8;
+      --text-secondary: rgba(244, 244, 248, 0.72);
+      --text-muted: rgba(244, 244, 248, 0.56);
+      --emerald: #10B981;
+      --emerald-bright: #36d67e;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --indigo: #6366F1;
+      --indigo-soft: #818cf8;
+      --indigo-dim: rgba(99, 102, 241, 0.14);
+      --amber: #F59E0B;
+      --amber-bright: #fbbf24;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --rose: #F43F5E;
+      --rose-soft: #fda4af;
+      --rose-dim: rgba(244, 63, 94, 0.14);
+      --sans: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: &#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(960px 520px at 50% -8%, rgba(99, 102, 241, 0.11), transparent 65%),
+        radial-gradient(720px 440px at 84% 94%, rgba(16, 185, 129, 0.06), transparent 65%);
+      padding: 16px 36px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 100vh;
+    }
+
+    .glass {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      width: 100%;
+      max-width: 1368px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      border-radius: 16px;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #c8bee8, #6f659c);
+      box-shadow: 0 0 14px rgba(154, 138, 224, 0.4);
+      flex-shrink: 0;
+    }
+
+    .org-pill-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .org-pill {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 28px 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .org-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .org-caret {
+      position: absolute;
+      right: 11px;
+      font-size: 10px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-btn.active {
+      background: rgba(99, 102, 241, 0.22);
+      color: var(--text-primary);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cmd-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      width: 205px;
+    }
+
+    .cmd-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      width: 100%;
+    }
+
+    .cmd-search input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald-bright);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .ai-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-bright);
+    }
+
+    .surge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow:
+        0 0 24px rgba(99, 102, 241, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .surge-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 32px rgba(99, 102, 241, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* TOP KPI ROW (4 COMPACT SMOKED-GLASS CARDS) */
+    .kpi-row {
+      width: 100%;
+      max-width: 1368px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .kpi-card {
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .kpi-bottom {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .kpi-val.emerald {
+      color: var(--emerald-bright);
+    }
+
+    .kpi-val.indigo {
+      color: #a5b4fc;
+    }
+
+    .kpi-delta {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .kpi-delta.indigo {
+      background: var(--indigo-dim);
+      color: #c7d2fe;
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    /* MAIN 2-COLUMN WORKSPACE (60% / 40%) */
+    .workspace {
+      width: 100%;
+      max-width: 1368px;
+      margin: 0 auto;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .mono-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* LEFT COLUMN (60%) — SEMANTIC INCIDENT CLUSTERS */
+    .cluster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cluster-card {
+      padding: 16px 18px;
+      border-radius: 15px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cluster-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .cluster-card.critical-card {
+      border-color: rgba(244, 63, 94, 0.38);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.06), rgba(12, 12, 15, 0.88));
+    }
+
+    .cluster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cluster-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cluster-id {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .merged-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--indigo-dim);
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      color: #c7d2fe;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .cosine-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .prio-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .prio-critical {
+      background: var(--rose-dim);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .prio-high {
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .prio-medium {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .cluster-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .cluster-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* RIGHT COLUMN (40%) — SLA LEADERBOARD &amp; LIVE SURGE LOG */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sla-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sla-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sla-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .sla-dept {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .sla-avg {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+    }
+
+    .sla-avg.warn {
+      color: #fda4af;
+    }
+
+    .sla-bar-bg {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .sla-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981, #36d67e);
+    }
+
+    .sla-bar-fill.indigo {
+      background: linear-gradient(90deg, #6366F1, #818cf8);
+    }
+
+    .sla-bar-fill.warn {
+      background: linear-gradient(90deg, #F59E0B, #F43F5E);
+    }
+
+    /* LIVE AI TRIAGE FEED */
+    .feed-panel {
+      flex: 1;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feed-item {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .feed-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--emerald-bright);
+    }
+
+    .feed-time.amber {
+      color: var(--amber-bright);
+    }
+
+    .feed-item strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 32px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(18, 20, 24, 0.95);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      body {
+        padding: 14px 20px 20px;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .top-bar {
+        flex-wrap: wrap;
+      }
+    }
+  ">
+    :root {
+      --bg-obsidian: #050507;
+      --surface-glass: rgba(23, 23, 27, 0.84);
+      --surface-inset: rgba(12, 12, 15, 0.82);
+      --border-hairline: #27272A;
+      --border-hover: rgba(185, 171, 255, 0.35);
+      --text-primary: #f4f4f8;
+      --text-secondary: rgba(244, 244, 248, 0.72);
+      --text-muted: rgba(244, 244, 248, 0.56);
+      --emerald: #10B981;
+      --emerald-bright: #36d67e;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --indigo: #6366F1;
+      --indigo-soft: #818cf8;
+      --indigo-dim: rgba(99, 102, 241, 0.14);
+      --amber: #F59E0B;
+      --amber-bright: #fbbf24;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --rose: #F43F5E;
+      --rose-soft: #fda4af;
+      --rose-dim: rgba(244, 63, 94, 0.14);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(960px 520px at 50% -8%, rgba(99, 102, 241, 0.11), transparent 65%),
+        radial-gradient(720px 440px at 84% 94%, rgba(16, 185, 129, 0.06), transparent 65%);
+      padding: 16px 36px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 1024px;
+    }
+
+    .glass {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      width: 100%;
+      max-width: 1368px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      border-radius: 16px;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #c8bee8, #6f659c);
+      box-shadow: 0 0 14px rgba(154, 138, 224, 0.4);
+      flex-shrink: 0;
+    }
+
+    .org-pill-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .org-pill {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 28px 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .org-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .org-caret {
+      position: absolute;
+      right: 11px;
+      font-size: 10px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-btn.active {
+      background: rgba(99, 102, 241, 0.22);
+      color: var(--text-primary);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cmd-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      width: 205px;
+    }
+
+    .cmd-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      width: 100%;
+    }
+
+    .cmd-search input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald-bright);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .ai-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-bright);
+    }
+
+    .surge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow:
+        0 0 24px rgba(99, 102, 241, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .surge-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 32px rgba(99, 102, 241, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* TOP KPI ROW (4 COMPACT SMOKED-GLASS CARDS) */
+    .kpi-row {
+      width: 100%;
+      max-width: 1368px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .kpi-card {
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .kpi-bottom {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .kpi-val.emerald {
+      color: var(--emerald-bright);
+    }
+
+    .kpi-val.indigo {
+      color: #a5b4fc;
+    }
+
+    .kpi-delta {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .kpi-delta.indigo {
+      background: var(--indigo-dim);
+      color: #c7d2fe;
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+
+    /* MAIN 2-COLUMN WORKSPACE (60% / 40%) */
+    .workspace {
+      width: 100%;
+      max-width: 1368px;
+      margin: 0 auto;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .mono-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* LEFT COLUMN (60%) — SEMANTIC INCIDENT CLUSTERS */
+    .cluster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cluster-card {
+      padding: 16px 18px;
+      border-radius: 15px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cluster-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .cluster-card.critical-card {
+      border-color: rgba(244, 63, 94, 0.38);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.06), rgba(12, 12, 15, 0.88));
+    }
+
+    .cluster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cluster-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cluster-id {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .merged-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--indigo-dim);
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      color: #c7d2fe;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .cosine-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .prio-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .prio-critical {
+      background: var(--rose-dim);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .prio-high {
+      background: var(--amber-dim);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .prio-medium {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .cluster-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .cluster-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* RIGHT COLUMN (40%) — SLA LEADERBOARD & LIVE SURGE LOG */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sla-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sla-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sla-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .sla-dept {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .sla-avg {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+    }
+
+    .sla-avg.warn {
+      color: #fda4af;
+    }
+
+    .sla-bar-bg {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-inset);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .sla-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981, #36d67e);
+    }
+
+    .sla-bar-fill.indigo {
+      background: linear-gradient(90deg, #6366F1, #818cf8);
+    }
+
+    .sla-bar-fill.warn {
+      background: linear-gradient(90deg, #F59E0B, #F43F5E);
+    }
+
+    /* LIVE AI TRIAGE FEED */
+    .feed-panel {
+      flex: 1;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .feed-item {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .feed-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--emerald-bright);
+    }
+
+    .feed-time.amber {
+      color: var(--amber-bright);
+    }
+
+    .feed-item strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 32px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(18, 20, 24, 0.95);
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      body {
+        padding: 14px 20px 20px;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .top-bar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar glass">
+    <div class="top-left">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Command Center</span>
+      </div>
+
+      <div class="org-pill-wrap">
+        <select class="org-pill" aria-label="Organization Switcher">
+          <option>Delhi Civic Corp</option>
+          <option>MRU Campus Ops</option>
+          <option>Metro Transit Grid</option>
+        </select>
+        <span class="org-caret">▾</span>
+      </div>
+
+      <div class="view-toggle" role="tablist" aria-label="Command View">
+        <button type="button" class="view-btn active" data-view="command">Command</button>
+        <button type="button" class="view-btn" data-view="clusters">Clusters</button>
+        <button type="button" class="view-btn" data-view="sla">Public SLA</button>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="cmd-search">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input type="text" placeholder="Search clusters..." aria-label="Global search">
+        <span class="kbd-hint">Cmd+K</span>
+      </div>
+
+      <div class="ai-pill">
+        <span class="ai-dot"></span>
+        <span>AI Online • 18ms</span>
+      </div>
+
+      <button type="button" class="surge-btn" id="simulateSurgeBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        <span>Simulate Surge</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TOP KPI ROW (4 COMPACT SMOKED-GLASS CARDS) -->
+  <section class="kpi-row" aria-label="Command Key Metrics">
+    <div class="kpi-card glass">
+      <span class="kpi-label">Active Incidents</span>
+      <div class="kpi-bottom">
+        <span class="kpi-val" id="kpiActive">142</span>
+        <span class="kpi-delta">↓ 12% vs last wk</span>
+      </div>
+    </div>
+
+    <div class="kpi-card glass">
+      <span class="kpi-label">Mean Time to Resolve</span>
+      <div class="kpi-bottom">
+        <span class="kpi-val emerald">11.4h</span>
+        <span class="kpi-delta">-2.3h faster</span>
+      </div>
+    </div>
+
+    <div class="kpi-card glass">
+      <span class="kpi-label">SLA Compliance</span>
+      <div class="kpi-bottom">
+        <span class="kpi-val emerald">96.4%</span>
+        <span class="kpi-delta">+1.8%</span>
+      </div>
+    </div>
+
+    <div class="kpi-card glass">
+      <span class="kpi-label">Duplicates Auto-Merged</span>
+      <div class="kpi-bottom">
+        <span class="kpi-val indigo" id="kpiMerged">38</span>
+        <span class="kpi-delta indigo">via pgvector</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN 2-COLUMN WORKSPACE (60% / 40%) -->
+  <main class="workspace">
+
+    <!-- LEFT COLUMN (60%) — SEMANTIC INCIDENT CLUSTERS -->
+    <section class="panel glass" id="clustersPanel" aria-label="Semantic Incident Clusters">
+      <div class="panel-head">
+        <h2 class="panel-title">Semantic Incident Clusters</h2>
+        <span class="mono-meta">pgvector cosine threshold ≥ 0.82</span>
+      </div>
+
+      <div class="cluster-list" id="clusterList">
+        <!-- Cluster #12 -->
+        <article class="cluster-card critical-card">
+          <div class="cluster-top">
+            <div class="cluster-badges">
+              <span class="cluster-id">Cluster #12</span>
+              <span class="merged-pill">7 Reports Merged</span>
+              <span class="cosine-pill">0.91 cosine match</span>
+            </div>
+            <span class="prio-pill prio-critical">Critical · Auto-Boosted</span>
+          </div>
+          <h3 class="cluster-title">Main water pipe burst near Sector 15</h3>
+          <div class="cluster-foot">
+            <span>Water Works • Master Ticket RX-2026-0412</span>
+            <span>SLA 06h 14m left</span>
+          </div>
+        </article>
+
+        <!-- Cluster #18 -->
+        <article class="cluster-card">
+          <div class="cluster-top">
+            <div class="cluster-badges">
+              <span class="cluster-id">Cluster #18</span>
+              <span class="merged-pill">4 Reports Merged</span>
+              <span class="cosine-pill">0.87 cosine match</span>
+            </div>
+            <span class="prio-pill prio-high">High</span>
+          </div>
+          <h3 class="cluster-title">Streetlight outage, Block C</h3>
+          <div class="cluster-foot">
+            <span>Electrical • Master Ticket RX-2026-0409</span>
+            <span>SLA 11h 40m left</span>
+          </div>
+        </article>
+
+        <!-- Cluster #21 -->
+        <article class="cluster-card">
+          <div class="cluster-top">
+            <div class="cluster-badges">
+              <span class="cluster-id">Cluster #21</span>
+              <span class="merged-pill">3 Reports Merged</span>
+              <span class="cosine-pill">0.84 cosine match</span>
+            </div>
+            <span class="prio-pill prio-medium">Medium</span>
+          </div>
+          <h3 class="cluster-title">Garbage collection delay, Ward 12</h3>
+          <div class="cluster-foot">
+            <span>Sanitation • Master Ticket RX-2026-0402</span>
+            <span>SLA 17h 25m left</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN (40%) — DEPARTMENT SLA LEADERBOARD & LIVE SURGE LOG -->
+    <aside class="right-stack" aria-label="Department SLA Leaderboard and Live AI Triage Feed">
+
+      <!-- Public SLA Performance Card -->
+      <div class="panel glass" id="slaPanel">
+        <div class="panel-head">
+          <h2 class="panel-title">Public SLA Performance</h2>
+          <span class="mono-meta">24h Target</span>
+        </div>
+
+        <div class="sla-list">
+          <div class="sla-item">
+            <div class="sla-row-top">
+              <span class="sla-dept">Water Works</span>
+              <span class="sla-avg">11h avg</span>
+            </div>
+            <div class="sla-bar-bg">
+              <div class="sla-bar-fill" style="width: 88%;"></div>
+            </div>
+          </div>
+
+          <div class="sla-item">
+            <div class="sla-row-top">
+              <span class="sla-dept">Sanitation</span>
+              <span class="sla-avg">14h avg</span>
+            </div>
+            <div class="sla-bar-bg">
+              <div class="sla-bar-fill" style="width: 78%;"></div>
+            </div>
+          </div>
+
+          <div class="sla-item">
+            <div class="sla-row-top">
+              <span class="sla-dept">Electrical</span>
+              <span class="sla-avg">19h avg</span>
+            </div>
+            <div class="sla-bar-bg">
+              <div class="sla-bar-fill indigo" style="width: 64%;"></div>
+            </div>
+          </div>
+
+          <div class="sla-item">
+            <div class="sla-row-top">
+              <span class="sla-dept">Roads</span>
+              <span class="sla-avg warn">42h avg</span>
+            </div>
+            <div class="sla-bar-bg">
+              <div class="sla-bar-fill warn" style="width: 34%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live AI Triage Feed -->
+      <div class="panel glass feed-panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Live AI Triage Feed</h2>
+          <span class="mono-meta">Streaming</span>
+        </div>
+
+        <div class="feed-list" id="feedList">
+          <div class="feed-item">
+            <span class="feed-time">11:42:08</span>
+            <span>Merged <strong>RX-0419</strong> → <strong>Cluster #12</strong> (0.91 cosine)</span>
+          </div>
+          <div class="feed-item">
+            <span class="feed-time amber">11:41:55</span>
+            <span>Escalated <strong>RX-0401</strong> to <strong>Tier 2 Appellate</strong></span>
+          </div>
+          <div class="feed-item">
+            <span class="feed-time">11:40:19</span>
+            <span>Verified <strong>RX-0394</strong> after-photo (94% confidence)</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+    <span id="toastText">Surge simulated</span>
+  </div>
+
+  <script>
+    (function () {
+      // View Toggle Pills
+      const viewBtns = document.querySelectorAll('.view-btn');
+      const clustersPanel = document.getElementById('clustersPanel');
+      const slaPanel = document.getElementById('slaPanel');
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          viewBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const v = btn.dataset.view;
+          clustersPanel.style.opacity = v === 'sla' ? '0.62' : '1';
+          slaPanel.style.opacity = v === 'clusters' ? '0.62' : '1';
+        });
+      });
+
+      // Toast helper
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      let toastTimer;
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+
+      // Simulate Surge
+      let surgeTriggered = false;
+      document.getElementById('simulateSurgeBtn').addEventListener('click', () => {
+        if (surgeTriggered) {
+          showToast('Surge cluster already active in Command view.');
+          return;
+        }
+        surgeTriggered = true;
+        document.getElementById('kpiActive').textContent = '146';
+        document.getElementById('kpiMerged').textContent = '41';
+
+        const feedList = document.getElementById('feedList');
+        const newEvent = document.createElement('div');
+        newEvent.className = 'feed-item';
+        newEvent.innerHTML = `
+          <span class="feed-time amber">11:42:34</span>
+          <span>Surge detected: <strong>4 reports</strong> merged into <strong>Cluster #24</strong></span>
+        `;
+        feedList.prepend(newEvent);
+        showToast('Simulated surge: +4 incidents clustered via pgvector.');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1981 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResolveX — Complaint Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="0ce2bd4e927753c1===
+    :root {
+      --bg-obsidian: #050507;
+      --surface-glass: rgba(23, 23, 27, 0.84);
+      --surface-inset: rgba(12, 12, 15, 0.78);
+      --border-hairline: #27272A;
+      --border-hover: rgba(185, 171, 255, 0.35);
+      --text-primary: #f4f4f8;
+      --text-secondary: rgba(244, 244, 248, 0.68);
+      --text-muted: rgba(244, 244, 248, 0.54);
+      --emerald: #10B981;
+      --emerald-bright: #36d67e;
+      --emerald-dim: rgba(16, 185, 129, 0.12);
+      --indigo: #6366F1;
+      --indigo-soft: #818cf8;
+      --indigo-dim: rgba(99, 102, 241, 0.14);
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.12);
+      --sans: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: &#39;JetBrains Mono&#39;, ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(960px 520px at 50% -10%, rgba(99, 102, 241, 0.11), transparent 65%),
+        radial-gradient(720px 440px at 82% 94%, rgba(16, 185, 129, 0.06), transparent 65%);
+      padding: 20px 44px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 100vh;
+    }
+
+    .glass {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 24px 54px rgba(0, 0, 0, 0.48);
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 20px;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .top-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hairline);
+    }
+
+    .page-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #c8bee8, #6f659c);
+      box-shadow: 0 0 14px rgba(154, 138, 224, 0.38);
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .org-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .org-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--indigo-soft);
+      box-shadow: 0 0 8px rgba(129, 140, 248, 0.7);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    /* MAIN CENTERED 2-COLUMN GLASS CARD */
+    .main-stage {
+      width: 100%;
+      max-width: 1180px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .registration-shell {
+      width: 100%;
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* LEFT COLUMN: FORM (60%) */
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-right: 6px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .mono-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Segmented Intake Tabs */
+    .intake-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .intake-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .intake-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .intake-tab.active {
+      background: rgba(99, 102, 241, 0.16);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.35);
+    }
+
+    /* Optional Multimodal Drawer (Voice / Photo) */
+    .mode-panel {
+      display: none;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 12px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mode-panel.visible {
+      display: flex;
+    }
+
+    .voice-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mic-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .mic-btn.recording {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #f87171;
+      animation: pulseRing 1.4s infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(248, 113, 113, 0); }
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .wave-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--indigo-soft);
+      opacity: 0.7;
+      transition: height 0.2s ease;
+    }
+
+    .photo-drop {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .photo-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .photo-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(16, 185, 129, 0.18));
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    /* Form Inputs */
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-textarea {
+      resize: none;
+      min-height: 104px;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: rgba(129, 140, 248, 0.6);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+
+    .input-with-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-btn .field-input {
+      padding-right: 164px;
+    }
+
+    .inline-pin-btn {
+      position: absolute;
+      right: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .inline-pin-btn:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--emerald-bright);
+      background: var(--emerald-dim);
+    }
+
+    /* OTP Verification Compact Row */
+    .otp-row {
+      display: grid;
+      grid-template-columns: 1.3fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .send-otp-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .send-otp-btn:hover {
+      border-color: var(--border-hover);
+      background: rgba(129, 140, 248, 0.14);
+    }
+
+    .otp-box-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .otp-input {
+      width: 64px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-align: center;
+    }
+
+    .otp-input::placeholder {
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+    }
+
+    .otp-timer {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--emerald-bright);
+      padding-left: 8px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    /* Disclaimer Checkbox */
+    .disclaimer-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 2px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .disclaimer-row input[type=&#34;checkbox&#34;] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      border-radius: 5px;
+      border: 1px solid #3f3f46;
+      background: var(--surface-inset);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .disclaimer-row input[type=&#34;checkbox&#34;]:checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .disclaimer-row input[type=&#34;checkbox&#34;]:checked::after {
+      content: &#34;&#34;;
+      width: 4px;
+      height: 8px;
+      border: solid #04120b;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.5px);
+    }
+
+    .disclaimer-text {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    /* Submit CTA */
+    .submit-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10B981, #36d67e);
+      color: #03150c;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow:
+        0 0 28px rgba(16, 185, 129, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 36px rgba(16, 185, 129, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* RIGHT COLUMN: COMPACT LIVE SIDEBAR (40%) */
+    .sidebar-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-left: 22px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .side-card {
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .duplicate-card {
+      border-color: rgba(245, 158, 11, 0.38);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), rgba(12, 12, 15, 0.86));
+      box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.12);
+    }
+
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .amber-label {
+      color: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .indigo-label {
+      color: var(--indigo-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .duplicate-copy {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .duplicate-copy strong {
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .cluster-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fde68a;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cluster-btn:hover {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+    }
+
+    .cluster-btn.joined {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+    }
+
+    /* Submission Preview Card */
+    .preview-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .preview-key {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .pill-category {
+      background: var(--indigo-dim);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .pill-priority {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-family: var(--mono);
+    }
+
+    .sla-value {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+    }
+
+    .preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(18, 22, 20, 0.94);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--text-primary);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-id {
+      font-family: var(--mono);
+      color: var(--emerald-bright);
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        padding: 16px 20px 24px;
+      }
+      .registration-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-col {
+        padding-left: 0;
+        padding-top: 18px;
+        border-left: none;
+        border-top: 1px solid var(--border-hairline);
+      }
+    }
+  ">
+    :root {
+      --bg-obsidian: #050507;
+      --surface-glass: rgba(23, 23, 27, 0.84);
+      --surface-inset: rgba(12, 12, 15, 0.78);
+      --border-hairline: #27272A;
+      --border-hover: rgba(185, 171, 255, 0.35);
+      --text-primary: #f4f4f8;
+      --text-secondary: rgba(244, 244, 248, 0.68);
+      --text-muted: rgba(244, 244, 248, 0.54);
+      --emerald: #10B981;
+      --emerald-bright: #36d67e;
+      --emerald-dim: rgba(16, 185, 129, 0.12);
+      --indigo: #6366F1;
+      --indigo-soft: #818cf8;
+      --indigo-dim: rgba(99, 102, 241, 0.14);
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.12);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(960px 520px at 50% -10%, rgba(99, 102, 241, 0.11), transparent 65%),
+        radial-gradient(720px 440px at 82% 94%, rgba(16, 185, 129, 0.06), transparent 65%);
+      padding: 20px 44px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      min-height: 1024px;
+    }
+
+    .glass {
+      position: relative;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 24px 54px rgba(0, 0, 0, 0.48);
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 20px;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .top-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hairline);
+    }
+
+    .page-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #c8bee8, #6f659c);
+      box-shadow: 0 0 14px rgba(154, 138, 224, 0.38);
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .org-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .org-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--indigo-soft);
+      box-shadow: 0 0 8px rgba(129, 140, 248, 0.7);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    /* MAIN CENTERED 2-COLUMN GLASS CARD */
+    .main-stage {
+      width: 100%;
+      max-width: 1180px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .registration-shell {
+      width: 100%;
+      border-radius: 22px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* LEFT COLUMN: FORM (60%) */
+    .form-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-right: 6px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .mono-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Segmented Intake Tabs */
+    .intake-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .intake-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .intake-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .intake-tab.active {
+      background: rgba(99, 102, 241, 0.16);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.35);
+    }
+
+    /* Optional Multimodal Drawer (Voice / Photo) */
+    .mode-panel {
+      display: none;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 12px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .mode-panel.visible {
+      display: flex;
+    }
+
+    .voice-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mic-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .mic-btn.recording {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #f87171;
+      animation: pulseRing 1.4s infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(248, 113, 113, 0); }
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .wave-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--indigo-soft);
+      opacity: 0.7;
+      transition: height 0.2s ease;
+    }
+
+    .photo-drop {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .photo-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .photo-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(16, 185, 129, 0.18));
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    /* Form Inputs */
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-textarea {
+      resize: none;
+      min-height: 104px;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: rgba(129, 140, 248, 0.6);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+
+    .input-with-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-btn .field-input {
+      padding-right: 164px;
+    }
+
+    .inline-pin-btn {
+      position: absolute;
+      right: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .inline-pin-btn:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--emerald-bright);
+      background: var(--emerald-dim);
+    }
+
+    /* OTP Verification Compact Row */
+    .otp-row {
+      display: grid;
+      grid-template-columns: 1.3fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .send-otp-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .send-otp-btn:hover {
+      border-color: var(--border-hover);
+      background: rgba(129, 140, 248, 0.14);
+    }
+
+    .otp-box-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .otp-input {
+      width: 64px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-align: center;
+    }
+
+    .otp-input::placeholder {
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+    }
+
+    .otp-timer {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--emerald-bright);
+      padding-left: 8px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    /* Disclaimer Checkbox */
+    .disclaimer-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 2px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .disclaimer-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      border-radius: 5px;
+      border: 1px solid #3f3f46;
+      background: var(--surface-inset);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .disclaimer-row input[type="checkbox"]:checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .disclaimer-row input[type="checkbox"]:checked::after {
+      content: "";
+      width: 4px;
+      height: 8px;
+      border: solid #04120b;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.5px);
+    }
+
+    .disclaimer-text {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    /* Submit CTA */
+    .submit-btn {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10B981, #36d67e);
+      color: #03150c;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow:
+        0 0 28px rgba(16, 185, 129, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 36px rgba(16, 185, 129, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* RIGHT COLUMN: COMPACT LIVE SIDEBAR (40%) */
+    .sidebar-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-left: 22px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .side-card {
+      background: var(--surface-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .duplicate-card {
+      border-color: rgba(245, 158, 11, 0.38);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), rgba(12, 12, 15, 0.86));
+      box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.12);
+    }
+
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .amber-label {
+      color: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .indigo-label {
+      color: var(--indigo-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .duplicate-copy {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .duplicate-copy strong {
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .cluster-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fde68a;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cluster-btn:hover {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+    }
+
+    .cluster-btn.joined {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: var(--emerald-dim);
+      color: var(--emerald-bright);
+    }
+
+    /* Submission Preview Card */
+    .preview-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .preview-key {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .pill-category {
+      background: var(--indigo-dim);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .pill-priority {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-family: var(--mono);
+    }
+
+    .sla-value {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+    }
+
+    .preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(18, 22, 20, 0.94);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--text-primary);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-id {
+      font-family: var(--mono);
+      color: var(--emerald-bright);
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      body {
+        padding: 16px 20px 24px;
+      }
+      .registration-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-col {
+        padding-left: 0;
+        padding-top: 18px;
+        border-left: none;
+        border-top: 1px solid var(--border-hairline);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar glass">
+    <div class="top-left">
+      <a class="back-link" href="../citizen-portal-home/CitizenGrievancePortalHome.html" id="backBtn">
+        <span>←</span>
+        <span data-i18n="back">Back to Portal</span>
+      </a>
+      <span class="top-divider"></span>
+      <div class="page-title-wrap">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1 class="page-title" data-i18n="pageTitle">Register New Complaint</h1>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <div class="org-badge">
+        <span class="org-dot"></span>
+        <span>Delhi Civic Corp</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CENTERED 2-COLUMN GLASS CARD -->
+  <main class="main-stage">
+    <section class="registration-shell glass" aria-label="Complaint Registration Form">
+
+      <!-- LEFT COLUMN (60%): FORM -->
+      <form class="form-col" id="complaintForm" novalidate>
+
+        <!-- 1. Multimodal Intake Tabs -->
+        <div>
+          <div class="section-label">
+            <span data-i18n="intakeLabel">Intake Mode</span>
+            <span class="mono-meta" data-i18n="intakeHint">AI Multimodal Extraction</span>
+          </div>
+          <div class="intake-tabs" role="tablist">
+            <button type="button" class="intake-tab active" data-mode="text" role="tab" aria-selected="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6.1H3"></path><path d="M21 12.1H3"></path><path d="M15.1 18H3"></path></svg>
+              <span data-i18n="tabText">Text</span>
+            </button>
+            <button type="button" class="intake-tab" data-mode="voice" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+              <span data-i18n="tabVoice">Voice Note</span>
+            </button>
+            <button type="button" class="intake-tab" data-mode="photo" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+              <span data-i18n="tabPhoto">Photo Upload</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextual Voice / Photo Strip -->
+        <div class="mode-panel" id="voicePanel">
+          <div class="voice-left">
+            <button type="button" class="mic-btn" id="micToggle" aria-label="Record Voice Note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+            </button>
+            <div>
+              <div style="font-size: 12.5px; font-weight: 500;" id="voiceStatus">Tap mic to record grievance audio</div>
+              <div class="mono-meta" id="voiceDuration">00:00 · Auto-transcribes into description</div>
+            </div>
+          </div>
+          <div class="waveform" aria-hidden="true">
+            <span class="wave-bar" style="height: 6px;"></span>
+            <span class="wave-bar" style="height: 14px;"></span>
+            <span class="wave-bar" style="height: 10px;"></span>
+            <span class="wave-bar" style="height: 18px;"></span>
+            <span class="wave-bar" style="height: 8px;"></span>
+            <span class="wave-bar" style="height: 15px;"></span>
+            <span class="wave-bar" style="height: 7px;"></span>
+          </div>
+        </div>
+
+        <div class="mode-panel" id="photoPanel">
+          <div class="photo-drop">
+            <div class="photo-meta">
+              <div class="photo-thumb">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+              </div>
+              <div>
+                <div style="color: var(--text-primary); font-weight: 500;" id="photoLabel">sector15_pole_hazard.jpg</div>
+                <div class="mono-meta">EXIF geo-verified · 1.4 MB</div>
+              </div>
+            </div>
+            <label class="send-otp-btn" style="display: inline-flex; align-items: center; height: 32px; font-size: 12px;">
+              Replace Photo
+              <input type="file" accept="image/*" id="photoInput" hidden>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. Issue Description -->
+        <div>
+          <div class="section-label">
+            <label for="issueDesc" data-i18n="descLabel">Issue Description</label>
+            <span class="mono-meta" id="charCounter">114 / 500</span>
+          </div>
+          <textarea id="issueDesc" class="field-textarea" maxlength="500" placeholder="Describe what happened, severity, and landmarks...">Broken streetlight pole and exposed wiring near Sector 15 Main Road intersection, causing a dark stretch since last evening.</textarea>
+        </div>
+
+        <!-- 3. Location Input & 4. Optional Link Previous Ticket ID -->
+        <div class="two-col-row">
+          <div>
+            <div class="section-label">
+              <label for="locationInput" data-i18n="locationLabel">Location</label>
+            </div>
+            <div class="input-with-btn">
+              <input type="text" id="locationInput" class="field-input" value="Sector 15 Main Road, Rohini" placeholder="Area, street, or landmark">
+              <button type="button" class="inline-pin-btn" id="useLocationBtn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span data-i18n="useLocation">Use Current Location</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label">
+              <label for="prevTicketInput" data-i18n="prevTicketLabel">Link Previous Ticket ID</label>
+              <span class="mono-meta" data-i18n="optionalTag">Optional</span>
+            </div>
+            <input type="text" id="prevTicketInput" class="field-input" style="font-family: var(--mono); font-size: 13px;" placeholder="e.g., RX-2026-0398">
+          </div>
+        </div>
+
+        <!-- 5. Mobile / Email OTP Verification -->
+        <div>
+          <div class="section-label">
+            <label for="contactInput" data-i18n="otpLabel">Mobile / Email OTP Verification</label>
+            <span class="mono-meta" id="otpStatusText">SMS / Email instant verify</span>
+          </div>
+          <div class="otp-row">
+            <input type="text" id="contactInput" class="field-input" value="+91 98112 40921" placeholder="Mobile number or email">
+            <button type="button" class="send-otp-btn" id="sendOtpBtn" data-i18n="sendOtp">Send OTP</button>
+            <div class="otp-box-wrap">
+              <input type="text" id="otpCodeInput" class="otp-input" maxlength="4" value="4829" placeholder="••••" aria-label="4-digit OTP">
+              <span class="otp-timer" id="otpTimer">01:58</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Disclaimer Checkbox -->
+        <label class="disclaimer-row">
+          <input type="checkbox" id="disclaimerCheck" checked>
+          <span class="disclaimer-text" data-i18n="disclaimer">
+            I confirm this is not an RTI matter, subjudice court case, or internal transfer request.
+          </span>
+        </label>
+
+        <!-- 7. Primary Glowing Emerald Button -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span data-i18n="submitCta">Submit Complaint</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </button>
+
+      </form>
+
+      <!-- RIGHT COLUMN (40%): COMPACT LIVE SIDEBAR -->
+      <aside class="sidebar-col" aria-label="Live AI Triage &amp; Duplicate Check">
+
+        <!-- Smart Duplicate Alert Card -->
+        <div class="side-card duplicate-card">
+          <div class="card-eyebrow">
+            <span class="amber-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+              <span data-i18n="dupTitle">Smart Duplicate Alert</span>
+            </span>
+            <span class="mono-meta" style="color: #fcd34d;">92% match</span>
+          </div>
+          <p class="duplicate-copy" id="dupCopy">
+            3 similar reports found near <strong>Sector 15 Main Road</strong> — Join existing <strong>Master Incident Cluster #12</strong> instead?
+          </p>
+          <button type="button" class="cluster-btn" id="joinClusterBtn">
+            <span data-i18n="joinCluster">Join Cluster</span>
+          </button>
+        </div>
+
+        <!-- Submission Preview Card -->
+        <div class="side-card">
+          <div class="card-eyebrow">
+            <span class="indigo-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"></path></svg>
+              <span data-i18n="previewTitle">Submission Preview</span>
+            </span>
+            <span class="mono-meta">Auto-Triage</span>
+          </div>
+
+          <div class="preview-grid">
+            <div class="preview-row">
+              <span class="preview-key" data-i18n="catKey">Category</span>
+              <span class="pill-badge pill-category" id="previewCategory">Streetlight &amp; Electrical</span>
+            </div>
+            <div class="preview-row">
+              <span class="preview-key" data-i18n="prioKey">Priority</span>
+              <span class="pill-badge pill-priority" id="previewPriority">P2 · High</span>
+            </div>
+            <div class="preview-row">
+              <span class="preview-key" data-i18n="slaKey">Estimated SLA</span>
+              <span class="sla-value" id="previewSla">24h Resolution Target</span>
+            </div>
+          </div>
+
+          <div class="preview-footer">
+            <span>pgvector semantic route</span>
+            <span>Ward 15 · North Zone</span>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#36d67e" stroke-width="2.4"><path d="M20 6 9 17l-5-5"></path></svg>
+    <span id="toastMsg">Complaint registered · <span class="toast-id">RX-2026-0419</span></span>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Intake Mode Tabs
+      const tabs = document.querySelectorAll('.intake-tab');
+      const voicePanel = document.getElementById('voicePanel');
+      const photoPanel = document.getElementById('photoPanel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const mode = tab.dataset.mode;
+          voicePanel.classList.toggle('visible', mode === 'voice');
+          photoPanel.classList.toggle('visible', mode === 'photo');
+        });
+      });
+
+      // Voice mock recorder
+      const micToggle = document.getElementById('micToggle');
+      const voiceStatus = document.getElementById('voiceStatus');
+      const voiceDuration = document.getElementById('voiceDuration');
+      let recording = false;
+      micToggle.addEventListener('click', () => {
+        recording = !recording;
+        micToggle.classList.toggle('recording', recording);
+        voiceStatus.textContent = recording
+          ? 'Listening… speak clearly near mic'
+          : 'Voice note captured & transcribed';
+        voiceDuration.textContent = recording
+          ? '00:08 · Live speech-to-text active'
+          : '00:14 · Auto-transcribed into description';
+      });
+
+      // Photo mock input
+      const photoInput = document.getElementById('photoInput');
+      const photoLabel = document.getElementById('photoLabel');
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) photoLabel.textContent = file.name;
+      });
+
+      // 2. Live Character Counter & Auto-Triage Preview
+      const issueDesc = document.getElementById('issueDesc');
+      const charCounter = document.getElementById('charCounter');
+      const previewCategory = document.getElementById('previewCategory');
+      const previewPriority = document.getElementById('previewPriority');
+      const previewSla = document.getElementById('previewSla');
+
+      function updateTriage() {
+        const val = issueDesc.value;
+        charCounter.textContent = val.length + ' / 500';
+        const lower = val.toLowerCase();
+        if (lower.includes('water') || lower.includes('pipe') || lower.includes('leak')) {
+          previewCategory.textContent = 'Water Supply & Leakage';
+          previewPriority.textContent = 'P1 · Urgent';
+          previewSla.textContent = '12h Resolution Target';
+        } else if (lower.includes('garbage') || lower.includes('waste') || lower.includes('drain')) {
+          previewCategory.textContent = 'Sanitation & Drainage';
+          previewPriority.textContent = 'P2 · Medium';
+          previewSla.textContent = '36h Resolution Target';
+        } else {
+          previewCategory.textContent = 'Streetlight & Electrical';
+          previewPriority.textContent = 'P2 · High';
+          previewSla.textContent = '24h Resolution Target';
+        }
+      }
+      issueDesc.addEventListener('input', updateTriage);
+
+      // 3. Use Current Location
+      const useLocationBtn = document.getElementById('useLocationBtn');
+      const locationInput = document.getElementById('locationInput');
+      useLocationBtn.addEventListener('click', () => {
+        locationInput.value = 'Sector 15 Main Road, Rohini (28.7294° N, 77.1216° E)';
+      });
+
+      // 4. OTP Countdown Timer
+      const otpTimer = document.getElementById('otpTimer');
+      const sendOtpBtn = document.getElementById('sendOtpBtn');
+      let secondsLeft = 118;
+      setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft -= 1;
+          const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+          const s = String(secondsLeft % 60).padStart(2, '0');
+          otpTimer.textContent = m + ':' + s;
+        }
+      }, 1000);
+
+      sendOtpBtn.addEventListener('click', () => {
+        secondsLeft = 120;
+        otpTimer.textContent = '02:00';
+        document.getElementById('otpStatusText').textContent = 'OTP resent to contact';
+      });
+
+      // 5. Join Cluster Toggle
+      const joinClusterBtn = document.getElementById('joinClusterBtn');
+      let joined = false;
+      joinClusterBtn.addEventListener('click', () => {
+        joined = !joined;
+        joinClusterBtn.classList.toggle('joined', joined);
+        joinClusterBtn.textContent = joined ? '✓ Linked to Cluster #12' : 'Join Cluster';
+      });
+
+      // 6. Submit Feedback Toast
+      const form = document.getElementById('complaintForm');
+      const disclaimerCheck = document.getElementById('disclaimerCheck');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimeout;
+
+      function showToast(html) {
+        toastMsg.innerHTML = html;
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!disclaimerCheck.checked) {
+          showToast('Please confirm the statutory disclaimer before submitting.');
+          return;
+        }
+        showToast(
+          joined
+            ? 'Joined Master Incident #12 · <span class="toast-id">RX-2026-0419</span>'
+            : 'Complaint registered · <span class="toast-id">RX-2026-0419</span>'
+        );
+      });
+
+      // 7. EN | हिंदी Language Toggle
+      const i18n = {
+        en: {
+          back: 'Back to Portal',
+          pageTitle: 'Register New Complaint',
+          intakeLabel: 'Intake Mode',
+          intakeHint: 'AI Multimodal Extraction',
+          tabText: 'Text',
+          tabVoice: 'Voice Note',
+          tabPhoto: 'Photo Upload',
+          descLabel: 'Issue Description',
+          locationLabel: 'Location',
+          useLocation: 'Use Current Location',
+          prevTicketLabel: 'Link Previous Ticket ID',
+          optionalTag: 'Optional',
+          otpLabel: 'Mobile / Email OTP Verification',
+          sendOtp: 'Send OTP',
+          disclaimer: 'I confirm this is not an RTI matter, subjudice court case, or internal transfer request.',
+          submitCta: 'Submit Complaint',
+          dupTitle: 'Smart Duplicate Alert',
+          joinCluster: 'Join Cluster',
+          previewTitle: 'Submission Preview',
+          catKey: 'Category',
+          prioKey: 'Priority',
+          slaKey: 'Estimated SLA'
+        },
+        hi: {
+          back: 'पोर्टल पर वापस जाएं',
+          pageTitle: 'नई शिकायत दर्ज करें',
+          intakeLabel: 'शिकायत का माध्यम',
+          intakeHint: 'एआई मल्टीमॉडल विश्लेषण',
+          tabText: 'टेक्स्ट',
+          tabVoice: 'वॉइस नोट',
+          tabPhoto: 'फ़ोटो अपलोड',
+          descLabel: 'समस्या का विवरण',
+          locationLabel: 'स्थान',
+          useLocation: 'वर्तमान स्थान चुनें',
+          prevTicketLabel: 'पिछला टिकट आईडी जोड़ें',
+          optionalTag: 'वैकल्पिक',
+          otpLabel: 'मोबाइल / ईमेल ओटीपी सत्यापन',
+          sendOtp: 'ओटीपी भेजें',
+          disclaimer: 'मैं पुष्टि करता/करती हूँ कि यह आरटीआई, न्यायालय में विचाराधीन मामला या आंतरिक स्थानांतरण अनुरोध नहीं है।',
+          submitCta: 'शिकायत दर्ज करें',
+          dupTitle: 'स्मार्ट डुप्लिकेट अलर्ट',
+          joinCluster: 'क्लस्टर से जुड़ें',
+          previewTitle: 'सबमिशन पूर्वावलोकन',
+          catKey: 'श्रेणी',
+          prioKey: 'प्राथमिकता',
+          slaKey: 'अनुमानित एसएलए'
+        }
+      };
+
+      const langBtns = document.querySelectorAll('.lang-btn');
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          langBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const dict = i18n[btn.dataset.lang] || i18n.en;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+          });
+          if (joined) {
+            joinClusterBtn.textContent = btn.dataset.lang === 'hi'
+              ? '✓ क्लस्टर #12 से जुड़ा'
+              : '✓ Linked to Cluster #12';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
