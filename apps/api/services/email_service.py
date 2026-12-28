@@ -21,14 +21,12 @@ DEPARTMENT_EMAILS = {
 
 
 def _get_email_config():
-    api_key = (os.getenv("BREVO_API_KEY") or "").strip()
-    email_from = (os.getenv("EMAIL_FROM") or "ptprincesharma04@gmail.com").strip()
-    sender_name = (os.getenv("EMAIL_SENDER_NAME") or "ResolveX").strip()
+    webhook_url = (os.getenv("GMAIL_WEBHOOK_URL") or "").strip()
     dept_default = (os.getenv("DEPT_EMAIL_DEFAULT") or "cpgrams-darpg@nic.in").strip()
     frontend_url = (
         os.getenv("FRONTEND_URL") or "https://resolve-x-inky-ten.vercel.app"
     ).rstrip("/")
-    return api_key, email_from, sender_name, dept_default, frontend_url
+    return webhook_url, dept_default, frontend_url
 
 
 def _send_email(
@@ -39,9 +37,9 @@ def _send_email(
     ticket_code: str = "complaint",
     reply_to: str | None = None,
 ) -> bool:
-    api_key, email_from, sender_name, _, _ = _get_email_config()
-    if not api_key:
-        print("[ResolveX Email] BREVO_API_KEY not configured — skipping email send.")
+    webhook_url, _, _ = _get_email_config()
+    if not webhook_url:
+        print("[ResolveX Email] GMAIL_WEBHOOK_URL not configured — skipping email send.")
         return False
 
     recipient = (to_email or "").strip()
@@ -50,44 +48,41 @@ def _send_email(
         return False
 
     payload = {
-        "sender": {"name": sender_name, "email": email_from},
-        "to": [{"email": recipient}],
+        "to": recipient,
         "subject": subject,
-        "textContent": body.strip(),
+        "body": body.strip(),
     }
 
     if reply_to:
-        payload["replyTo"] = {"email": reply_to.strip()}
+        payload["replyTo"] = reply_to.strip()
 
     if image_url and image_url.startswith("data:image/"):
         try:
             header, encoded = image_url.split(",", 1)
-            subtype = header.split(";")[0].split("/")[1].lower()
+            mime_type = header.split(";")[0].split(":")[1].lower()
+            subtype = mime_type.split("/")[1]
             if subtype == "jpeg":
                 subtype = "jpg"
-            payload["attachment"] = [
-                {
-                    "name": f"{ticket_code}.{subtype}",
-                    "content": encoded,
-                }
-            ]
+            payload["attachment"] = {
+                "name": f"{ticket_code}.{subtype}",
+                "mimeType": mime_type,
+                "content": encoded,
+            }
         except Exception as e:
             print(f"[ResolveX Email Attachment Error] {e}")
 
     req = urllib.request.Request(
-        "https://api.brevo.com/v3/smtp/email",
+        webhook_url,
         data=json.dumps(payload).encode("utf-8"),
         headers={
-            "api-key": api_key,
             "Content-Type": "application/json",
-            "Accept": "application/json",
             "User-Agent": "ResolveX/1.0",
         },
         method="POST",
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=25) as resp:
             resp_body = resp.read().decode("utf-8")
             print(f"[ResolveX Email] SENT OK ticket={ticket_code} to={recipient} resp={resp_body}")
             return True
@@ -110,7 +105,7 @@ def send_ticket_email(
     image_url: str | None = None,
     citizen_email: str | None = None,
 ):
-    _, _, _, dept_default, frontend_url = _get_email_config()
+    _, dept_default, frontend_url = _get_email_config()
     cat_key = (category or "").strip().lower()
     recipient = (
         (to_email or "").strip()
@@ -157,7 +152,7 @@ def send_citizen_confirmation(
     category: str,
     sla_due_at: str,
 ):
-    _, _, _, _, frontend_url = _get_email_config()
+    _, _, frontend_url = _get_email_config()
     subject = f"[ResolveX] Complaint Received — {ticket_code}"
     body = f"""
 Thank you for reporting your grievance on ResolveX.
