@@ -38,7 +38,7 @@ def _send_email(
     ticket_code: str = "complaint",
     reply_to: str | None = None,
 ) -> bool:
-    api_key, email_from, dept_default, _ = _get_email_config()
+    api_key, email_from, _, _ = _get_email_config()
     if not api_key:
         print("[ResolveX Email] RESEND_API_KEY not configured — skipping email send.")
         return False
@@ -57,9 +57,6 @@ def _send_email(
 
     if reply_to:
         payload["reply_to"] = reply_to.strip()
-
-    if dept_default and dept_default.lower() != recipient.lower():
-        payload["bcc"] = [dept_default]
 
     if image_url and image_url.startswith("data:image/"):
         try:
