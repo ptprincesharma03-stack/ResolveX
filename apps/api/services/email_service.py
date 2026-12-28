@@ -3,11 +3,6 @@ import os
 import smtplib
 from email.message import EmailMessage
 
-SMTP_EMAIL = os.getenv("SMTP_EMAIL")
-SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
-DEPT_EMAIL_DEFAULT = os.getenv("DEPT_EMAIL_DEFAULT", SMTP_EMAIL)
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").rstrip("/")
-
 DEPARTMENT_EMAILS = {
     "water": "grievances-djb@delhi.gov.in",
     "water works": "grievances-djb@delhi.gov.in",
@@ -25,6 +20,14 @@ DEPARTMENT_EMAILS = {
 }
 
 
+def _get_smtp_config():
+    email = (os.getenv("SMTP_EMAIL") or "").strip()
+    password = (os.getenv("SMTP_PASSWORD") or "").replace(" ", "").strip()
+    dept_default = (os.getenv("DEPT_EMAIL_DEFAULT") or email).strip()
+    frontend_url = (os.getenv("FRONTEND_URL") or "https://resolve-x-inky-ten.vercel.app").rstrip("/")
+    return email, password, dept_default, frontend_url
+
+
 def _send_email(
     to_email: str,
     subject: str,
@@ -33,19 +36,29 @@ def _send_email(
     ticket_code: str = "complaint",
     reply_to: str | None = None,
 ) -> bool:
-    if not SMTP_EMAIL or not SMTP_PASSWORD:
+    smtp_email, smtp_password, _, _ = _get_smtp_config()
+    if not smtp_email or not smtp_password:
         print("[ResolveX Email] SMTP not configured — skipping email send.")
+        return False
+
+    recipient = (to_email or "").strip()
+    if not recipient:
+        print(f"[ResolveX Email] Empty recipient for {ticket_code} — skipping.")
         return False
 
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = SMTP_EMAIL
-    msg["To"] = to_email
-    if SMTP_EMAIL.lower() != (to_email or "").strip().lower():
-        msg["Bcc"] = SMTP_EMAIL
+    msg["From"] = smtp_email
+    msg["To"] = recipient
     if reply_to:
         msg["Reply-To"] = reply_to
     msg.set_content(body.strip())
+
+    # Always deliver a copy to your sender Gmail so you can verify it in Inbox/All Mail
+    all_recipients = [recipient]
+    if smtp_email.lower() != recipient.lower():
+        msg["Bcc"] = smtp_email
+        all_recipients.append(smtp_email)
 
     # Attach uploaded base64 photo if present
     if image_url and image_url.startswith("data:image/"):
@@ -66,11 +79,12 @@ def _send_email(
 
     try:
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as smtp:
-            smtp.login(SMTP_EMAIL, SMTP_PASSWORD)
-            smtp.send_message(msg)
+            smtp.login(smtp_email, smtp_password)
+            smtp.send_message(msg, from_addr=smtp_email, to_addrs=all_recipients)
+        print(f"[ResolveX Email] SENT OK ticket={ticket_code} to={all_recipients}")
         return True
     except Exception as e:
-        print(f"[ResolveX Email SMTP Error] to={to_email} ticket={ticket_code}: {e}")
+        print(f"[ResolveX Email SMTP Error] to={recipient} ticket={ticket_code}: {e}")
         return False
 
 
@@ -84,11 +98,12 @@ def send_ticket_email(
     image_url: str | None = None,
     citizen_email: str | None = None,
 ):
+    _, _, dept_default, frontend_url = _get_smtp_config()
     cat_key = (category or "").strip().lower()
     recipient = (
         (to_email or "").strip()
         or DEPARTMENT_EMAILS.get(cat_key)
-        or DEPT_EMAIL_DEFAULT
+        or dept_default
     )
 
     evidence_line = (
@@ -110,7 +125,7 @@ Description:
 {description}
 
 Track or resolve this ticket in the Officer Workbench:
-{FRONTEND_URL}/officer
+{frontend_url}/officer
 """
     print(f"[ResolveX Email] Routing {ticket_code} ({category}) -> {recipient}")
     return _send_email(
@@ -130,6 +145,7 @@ def send_citizen_confirmation(
     category: str,
     sla_due_at: str,
 ):
+    _, _, _, frontend_url = _get_smtp_config()
     subject = f"[ResolveX] Complaint Received — {ticket_code}"
     body = f"""
 Thank you for reporting your grievance on ResolveX.
@@ -140,7 +156,7 @@ Department  : {category}
 Target SLA  : {sla_due_at}
 
 You can track live status updates anytime here:
-{FRONTEND_URL}/track
+{frontend_url}/track
 """
     print(f"[ResolveX Email] Sending citizen receipt {ticket_code} -> {citizen_email}")
     return _send_email(citizen_email, subject, body, ticket_code=ticket_code)
