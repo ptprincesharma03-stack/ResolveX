@@ -1,7 +1,7 @@
-import base64
+import json
 import os
-import smtplib
-from email.message import EmailMessage
+import urllib.error
+import urllib.request
 
 DEPARTMENT_EMAILS = {
     "water": "grievances-djb@delhi.gov.in",
@@ -20,12 +20,14 @@ DEPARTMENT_EMAILS = {
 }
 
 
-def _get_smtp_config():
-    email = (os.getenv("SMTP_EMAIL") or "").strip()
-    password = (os.getenv("SMTP_PASSWORD") or "").replace(" ", "").strip()
-    dept_default = (os.getenv("DEPT_EMAIL_DEFAULT") or email).strip()
-    frontend_url = (os.getenv("FRONTEND_URL") or "https://resolve-x-inky-ten.vercel.app").rstrip("/")
-    return email, password, dept_default, frontend_url
+def _get_email_config():
+    api_key = (os.getenv("RESEND_API_KEY") or "").strip()
+    email_from = (os.getenv("EMAIL_FROM") or "ResolveX <onboarding@resend.dev>").strip()
+    dept_default = (os.getenv("DEPT_EMAIL_DEFAULT") or "ptprincesharma04@gmail.com").strip()
+    frontend_url = (
+        os.getenv("FRONTEND_URL") or "https://resolve-x-inky-ten.vercel.app"
+    ).rstrip("/")
+    return api_key, email_from, dept_default, frontend_url
 
 
 def _send_email(
@@ -36,9 +38,9 @@ def _send_email(
     ticket_code: str = "complaint",
     reply_to: str | None = None,
 ) -> bool:
-    smtp_email, smtp_password, _, _ = _get_smtp_config()
-    if not smtp_email or not smtp_password:
-        print("[ResolveX Email] SMTP not configured — skipping email send.")
+    api_key, email_from, dept_default, _ = _get_email_config()
+    if not api_key:
+        print("[ResolveX Email] RESEND_API_KEY not configured — skipping email send.")
         return False
 
     recipient = (to_email or "").strip()
@@ -46,45 +48,56 @@ def _send_email(
         print(f"[ResolveX Email] Empty recipient for {ticket_code} — skipping.")
         return False
 
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = smtp_email
-    msg["To"] = recipient
+    payload = {
+        "from": email_from,
+        "to": [recipient],
+        "subject": subject,
+        "text": body.strip(),
+    }
+
     if reply_to:
-        msg["Reply-To"] = reply_to
-    msg.set_content(body.strip())
+        payload["reply_to"] = reply_to.strip()
 
-    # Always deliver a copy to your sender Gmail so you can verify it in Inbox/All Mail
-    all_recipients = [recipient]
-    if smtp_email.lower() != recipient.lower():
-        msg["Bcc"] = smtp_email
-        all_recipients.append(smtp_email)
+    if dept_default and dept_default.lower() != recipient.lower():
+        payload["bcc"] = [dept_default]
 
-    # Attach uploaded base64 photo if present
     if image_url and image_url.startswith("data:image/"):
         try:
             header, encoded = image_url.split(",", 1)
             subtype = header.split(";")[0].split("/")[1].lower()
             if subtype == "jpeg":
                 subtype = "jpg"
-            img_bytes = base64.b64decode(encoded)
-            msg.add_attachment(
-                img_bytes,
-                maintype="image",
-                subtype=subtype,
-                filename=f"{ticket_code}.{subtype}",
-            )
+            payload["attachments"] = [
+                {
+                    "filename": f"{ticket_code}.{subtype}",
+                    "content": encoded,
+                }
+            ]
         except Exception as e:
             print(f"[ResolveX Email Attachment Error] {e}")
 
+    req = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "ResolveX/1.0",
+        },
+        method="POST",
+    )
+
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as smtp:
-            smtp.login(smtp_email, smtp_password)
-            smtp.send_message(msg, from_addr=smtp_email, to_addrs=all_recipients)
-        print(f"[ResolveX Email] SENT OK ticket={ticket_code} to={all_recipients}")
-        return True
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            resp_body = resp.read().decode("utf-8")
+            print(f"[ResolveX Email] SENT OK ticket={ticket_code} to={recipient} resp={resp_body}")
+            return True
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")
+        print(f"[ResolveX Email HTTP Error] {e.code} ticket={ticket_code} to={recipient}: {err_body}")
+        return False
     except Exception as e:
-        print(f"[ResolveX Email SMTP Error] to={recipient} ticket={ticket_code}: {e}")
+        print(f"[ResolveX Email Error] ticket={ticket_code} to={recipient}: {e}")
         return False
 
 
@@ -98,7 +111,7 @@ def send_ticket_email(
     image_url: str | None = None,
     citizen_email: str | None = None,
 ):
-    _, _, dept_default, frontend_url = _get_smtp_config()
+    _, _, dept_default, frontend_url = _get_email_config()
     cat_key = (category or "").strip().lower()
     recipient = (
         (to_email or "").strip()
@@ -145,7 +158,7 @@ def send_citizen_confirmation(
     category: str,
     sla_due_at: str,
 ):
-    _, _, _, frontend_url = _get_smtp_config()
+    _, _, _, frontend_url = _get_email_config()
     subject = f"[ResolveX] Complaint Received — {ticket_code}"
     body = f"""
 Thank you for reporting your grievance on ResolveX.
