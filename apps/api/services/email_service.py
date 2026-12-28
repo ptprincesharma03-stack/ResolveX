@@ -21,13 +21,14 @@ DEPARTMENT_EMAILS = {
 
 
 def _get_email_config():
-    api_key = (os.getenv("RESEND_API_KEY") or "").strip()
-    email_from = (os.getenv("EMAIL_FROM") or "ResolveX <onboarding@resend.dev>").strip()
-    dept_default = (os.getenv("DEPT_EMAIL_DEFAULT") or "ptprincesharma04@gmail.com").strip()
+    api_key = (os.getenv("BREVO_API_KEY") or "").strip()
+    email_from = (os.getenv("EMAIL_FROM") or "ptprincesharma04@gmail.com").strip()
+    sender_name = (os.getenv("EMAIL_SENDER_NAME") or "ResolveX").strip()
+    dept_default = (os.getenv("DEPT_EMAIL_DEFAULT") or "cpgrams-darpg@nic.in").strip()
     frontend_url = (
         os.getenv("FRONTEND_URL") or "https://resolve-x-inky-ten.vercel.app"
     ).rstrip("/")
-    return api_key, email_from, dept_default, frontend_url
+    return api_key, email_from, sender_name, dept_default, frontend_url
 
 
 def _send_email(
@@ -38,9 +39,9 @@ def _send_email(
     ticket_code: str = "complaint",
     reply_to: str | None = None,
 ) -> bool:
-    api_key, email_from, _, _ = _get_email_config()
+    api_key, email_from, sender_name, _, _ = _get_email_config()
     if not api_key:
-        print("[ResolveX Email] RESEND_API_KEY not configured — skipping email send.")
+        print("[ResolveX Email] BREVO_API_KEY not configured — skipping email send.")
         return False
 
     recipient = (to_email or "").strip()
@@ -49,14 +50,14 @@ def _send_email(
         return False
 
     payload = {
-        "from": email_from,
-        "to": [recipient],
+        "sender": {"name": sender_name, "email": email_from},
+        "to": [{"email": recipient}],
         "subject": subject,
-        "text": body.strip(),
+        "textContent": body.strip(),
     }
 
     if reply_to:
-        payload["reply_to"] = reply_to.strip()
+        payload["replyTo"] = {"email": reply_to.strip()}
 
     if image_url and image_url.startswith("data:image/"):
         try:
@@ -64,9 +65,9 @@ def _send_email(
             subtype = header.split(";")[0].split("/")[1].lower()
             if subtype == "jpeg":
                 subtype = "jpg"
-            payload["attachments"] = [
+            payload["attachment"] = [
                 {
-                    "filename": f"{ticket_code}.{subtype}",
+                    "name": f"{ticket_code}.{subtype}",
                     "content": encoded,
                 }
             ]
@@ -74,11 +75,12 @@ def _send_email(
             print(f"[ResolveX Email Attachment Error] {e}")
 
     req = urllib.request.Request(
-        "https://api.resend.com/emails",
+        "https://api.brevo.com/v3/smtp/email",
         data=json.dumps(payload).encode("utf-8"),
         headers={
-            "Authorization": f"Bearer {api_key}",
+            "api-key": api_key,
             "Content-Type": "application/json",
+            "Accept": "application/json",
             "User-Agent": "ResolveX/1.0",
         },
         method="POST",
@@ -108,7 +110,7 @@ def send_ticket_email(
     image_url: str | None = None,
     citizen_email: str | None = None,
 ):
-    _, _, dept_default, frontend_url = _get_email_config()
+    _, _, _, dept_default, frontend_url = _get_email_config()
     cat_key = (category or "").strip().lower()
     recipient = (
         (to_email or "").strip()
@@ -155,7 +157,7 @@ def send_citizen_confirmation(
     category: str,
     sla_due_at: str,
 ):
-    _, _, _, frontend_url = _get_email_config()
+    _, _, _, _, frontend_url = _get_email_config()
     subject = f"[ResolveX] Complaint Received — {ticket_code}"
     body = f"""
 Thank you for reporting your grievance on ResolveX.
